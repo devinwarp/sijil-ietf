@@ -1,0 +1,58 @@
+[
+ {
+  "id": "R1",
+  "case": "closed after every receipt was registered, iat backdated before them",
+  "result_03": "step 4 E_CREDENTIAL",
+  "proposed": "PASS",
+  "lookup": false,
+  "why": "Every receipt's TS time precedes the revocation's TS time. The backdated iat is the revoker's claim and does not move the revocation earlier."
+ },
+ {
+  "id": "R2",
+  "case": "closed between epoch1 and epoch2",
+  "result_03": "step 4 E_CREDENTIAL",
+  "proposed": "step 4 E_CREDENTIAL",
+  "lookup": false,
+  "why": "Receipts in epoch2 were registered after the revocation, so the Bundle fails. A verifier that compares only receipt ts with the revocation's iat would agree here and disagree on R1."
+ },
+ {
+  "id": "E1",
+  "case": "closed at the same TS time as epoch2",
+  "result_03": "step 4 E_CREDENTIAL",
+  "proposed": "step 4 E_CREDENTIAL",
+  "lookup": false,
+  "why": "Equal TS times do not show that epoch2 was registered before the closure, so its receipts fail under rule 2."
+ },
+ {
+  "id": "R3",
+  "case": "key-compromise after every receipt was registered",
+  "result_03": "step 4 E_CREDENTIAL",
+  "proposed": "step 4 E_CREDENTIAL",
+  "lookup": false,
+  "why": "Registration before the revocation does not show signing before the compromise, so the proposed rule keeps -03's result."
+ },
+ {
+  "id": "O1",
+  "case": "revocation between the epochs, left out of the Bundle, found by the verifier",
+  "result_03": "PASS",
+  "proposed": "step 4 E_CREDENTIAL",
+  "lookup": true,
+  "why": "The verifier finds the revocation on the TS. Leaving it out of the Bundle does not change the result of R2."
+ },
+ {
+  "id": "O2",
+  "case": "control: omitted revocation after every receipt, found by the verifier",
+  "result_03": "PASS",
+  "proposed": "PASS",
+  "lookup": true,
+  "why": "No receipt was registered after the revocation, so it changes nothing."
+ },
+ {
+  "id": "O3",
+  "case": "control: no revocation anywhere",
+  "result_03": "PASS",
+  "proposed": "PASS",
+  "lookup": false,
+  "why": "Nothing to apply."
+ }
+]
